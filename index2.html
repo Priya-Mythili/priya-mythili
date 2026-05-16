@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenskart - Premium Eyewear</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Custom CSS */
+        :root {
+            --primary-color: #00b0f0;
+            --secondary-color: #333;
+            --light-gray: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-top: 56px;
+        }
+        
+        /* Logo styling */
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--primary-color) !important;
+        }
+        
+        .logo-icon {
+            margin-right: 5px;
+        }
+        
+        /* Page containers */
+        .page-container {
+            display: none;
+            padding: 20px 0;
+            min-height: calc(100vh - 56px);
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        /* Login page */
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            background-color: white;
+        }
+        
+        .login-logo {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+        }
+        
+        /* Home page */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .featured-heading {
+            text-align: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .featured-heading:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto;
+        }
+        
+        /* Product cards */
+        .product-card {
+            border: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 25px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img-container {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .product-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-title {
+            font-weight: 600;
+            margin-top: 10px;
+            height: 48px;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .product-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        /* Category cards */
+        .category-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            height: 200px;
+        }
+        
+        .category-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .category-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2));
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .category-title {
+            color: white;
+            font-weight: 600;
+            font-size: 20px;
+        }
+        
+        /* Cart and wishlist */
+        .cart-icon, .wishlist-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count, .wishlist-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .cart-dropdown, .wishlist-dropdown {
+            min-width: 300px;
+            padding: 15px;
+        }
+        
+        .cart-item, .wishlist-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-img, .wishlist-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .cart-item-details, .wishlist-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title, .wishlist-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price, .wishlist-item-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0;
+            margin-top: 40px;
+        }
+        
+        .footer-heading {
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Wishlist and cart buttons */
+        .btn-wishlist.active {
+            color: red;
+        }
+        
+        .btn-cart, .btn-wishlist {
+            border: none;
+            background: none;
+            font-size: 18px;
+            transition: transform 0.2s, color 0.2s;
+        }
+        
+        .btn-cart:hover, .btn-wishlist:hover {
+            transform: scale(1.2);
+        }
+        
+        .btn-cart {
+            color: var(--primary-color);
+        }
+        
+        .btn-wishlist {
+            color: #777;
+        }
+        
+        /* Search results */
+        #searchResults {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            z-index: 1000;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+        }
+        
+        .search-result-item {
+            display: flex;
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .search-result-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            margin-right: 15px;
+        }
+        
+        .search-result-details {
+            flex-grow: 1;
+        }
+        
+        .search-result-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .search-result-price {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showPage('home')">
+                <i class="fas fa-glasses logo-icon"></i> Lenskart
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('home')">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showPage('categories')">Categories</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <!-- Search Bar -->
+                    <div class="position-relative me-3" style="width: 250px;">
+                        <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                        <div id="searchResults"></div>
+                    </div>
+                    
+                    <!-- Wishlist Icon -->
+                    <div class="wishlist-icon me-3 dropdown">
+                        <a href="#" class="text-dark" data-bs-toggle="dropdown">
+                            <i class="far fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end wishlist-dropdown">
+                            <h6 class="dropdown-header">Your Wishlist</h6>
+                            <div class="wishlist-items">
+                                <div class="text-center py-3 empty-wishlist">
+                                    <i class="far fa-heart mb-2" style="font-size: 24px;"></i>
+                                    <p>Your wishlist is empty</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Cart Icon -->
+                    <div class="cart-icon dropdown">
+                        <a href="#" class="text-dark" data-bs-toggle="dropdown">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end cart-dropdown">
+                            <h6 class="dropdown-header">Your Cart</h6>
+                            <div class="cart-items">
+                                <div class="text-center py-3 empty-cart">
+                                    <i class="fas fa-shopping-cart mb-2" style="font-size: 24px;"></i>
+                                    <p>Your cart is empty</p>
+                                </div>
+                            </div>
+                            <div class="cart-total" style="display: none;">
+                                <span>Total:</span>
+                                <span class="cart-total-price">₹0.00</span>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button class="btn btn-primary checkout-btn" disabled>Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- User Icon (only shown after login) -->
+                    <div class="user-icon ms-3" style="display: none;">
+                        <a href="#" class="text-dark dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle" style="font-size: 20px;"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-end">
+                            <h6 class="dropdown-header user-email"></h6>
+                            <a class="dropdown-item" href="#" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page-container active-page">
+        <div class="container">
+            <div class="login-container">
+                <div class="login-logo">
+                    <i class="fas fa-glasses" style="font-size: 48px;"></i>
+                    <h2 class="mt-2">Lenskart</h2>
+                    <p>Premium Eyewear</p>
+                </div>
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email address</label>
+                        <input type="email" class="form-control" id="email" required>
+                        <div class="invalid-feedback">Please enter a valid email address.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" class="form-control" id="password" required>
+                        <div class="invalid-feedback">Password must be at least 6 characters.</div>
+                    </div>
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="rememberMe">
+                        <label class="form-check-label" for="rememberMe">Remember me</label>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                        <p class="mt-3 mb-0">Don't have an account? <a href="#" class="text-decoration-none">Sign up</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page-container">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="container">
+                <h1>See the World Clearly</h1>
+                <p class="lead">Discover premium eyewear that combines style, comfort, and quality</p>
+                <button class="btn btn-primary btn-lg mt-3" onclick="showPage('categories')">Shop Now</button>
+            </div>
+        </div>
+        
+        <!-- Featured Products -->
+        <div class="container">
+            <h2 class="featured-heading">Featured Products</h2>
+            <div class="row" id="featuredProducts">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+        </div>
+        
+        <!-- Banner -->
+        <div class="container mt-5">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img" alt="Sunglasses collection">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h3 class="card-title">Summer Collection</h3>
+                            <p class="card-text">Discover our new range of stylish sunglasses</p>
+                            <button class="btn btn-light mt-2" style="width: fit-content;">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card bg-dark text-white">
+                        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="card-img" alt="Computer glasses">
+                        <div class="card-img-overlay d-flex flex-column justify-content-end">
+                            <h3 class="card-title">Blue Light Glasses</h3>
+                            <p class="card-text">Protect your eyes from digital strain</p>
+                            <button class="btn btn-light mt-2" style="width: fit-content;">Shop Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Testimonials -->
+        <div class="container mt-5">
+            <h2 class="featured-heading">What Our Customers Say</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"The quality of these glasses is outstanding. I've received so many compliments, and they're incredibly comfortable to wear all day."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">JD</div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">John Doe</h6>
+                                <small class="text-muted">Verified Customer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="card-text">"Fast delivery and excellent customer service. The blue light glasses have really helped reduce my eye strain during long work hours."</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">JS</div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Jane Smith</h6>
+                                <small class="text-muted">Verified Customer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 p-4">
+                        <div class="text-warning mb-3">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="card-text">"I love the variety of frames available. Found the perfect pair for my face shape, and the prescription is spot on. Will definitely shop here again!"</p>
+                        <div class="d-flex align-items-center mt-3">
+                            <div class="rounded-circle bg-danger text-white d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">RJ</div>
+                            <div class="ms-3">
+                                <h6 class="mb-0">Robert Johnson</h6>
+                                <small class="text-muted">Verified Customer</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Page -->
+    <div id="categoriesPage" class="page-container">
+        <div class="container">
+            <h1 class="mb-4">Browse Categories</h1>
+            
+            <!-- Categories -->
+            <div class="row mb-5">
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1625591342274-013866180475?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8ZXllJTIwZ2xhc3Nlc3xlbnwwfHwwfHx8MA%3D%3D" class="category-img" alt="Eyeglasses">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Eyeglasses</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="category-img" alt="Sunglasses">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Sunglasses</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="category-card">
+                        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" class="category-img" alt="Computer Glasses">
+                        <div class="category-overlay">
+                            <h3 class="category-title">Computer Glasses</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Products -->
+            <h2 class="mb-4">All Products</h2>
+            <div class="row" id="allProducts">
+                <!-- Products will be loaded here via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading">Lenskart</h5>
+                    <p>Premium eyewear for every style and need. We're committed to helping you see the world clearly and look great doing it.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Shop</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading">Customer Service</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns & Exchanges</a></li>
+                        <li><a href="#">Shipping Policy</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="footer-heading">Contact Us</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Eyewear St, Vision City</li>
+                        <li><i class="fas fa-phone me-2"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope me-2"></i> support@lenskart.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Lenskart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Product data
+        const products = [
+            {
+            id: 1,
+            name: "Classic Round Eyeglasses",
+            price: 1089,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Timeless round frames that suit most face shapes. Lightweight and comfortable for all-day wear."
+            },
+            {
+            id: 2,
+            name: "Aviator Sunglasses",
+            price: 1129.99,
+            category: "Sunglasses",
+            image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Classic aviator style with UV protection. Perfect for a stylish look while protecting your eyes."
+            },
+            {
+            id: 3,
+            name: "Blue Light Blocking Glasses",
+            price: 1099.99,
+            category: "Computer Glasses",
+            image: "https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Protect your eyes from digital strain with these stylish blue light blocking glasses."
+            },
+            {
+            id: 4,
+            name: "Cat Eye Frames",
+            price: 1079.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Elegant cat eye frames that add a touch of vintage glamour to your look."
+            },
+            {
+            id: 5,
+            name: "Rectangular Reading Glasses",
+            price: 1069.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1697827320164-81556c25c70c?q=80&w=2095&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            description: "Comfortable reading glasses with rectangular frames for a professional look."
+            },
+            {
+            id: 6,
+            name: "Polarized Sport Sunglasses",
+            price: 1149.99,
+            category: "Sunglasses",
+            image: "https://images.unsplash.com/photo-1625591339971-4c9a87a66871?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "High-performance polarized sunglasses perfect for outdoor activities and sports."
+            },
+            {
+            id: 7,
+            name: "Oversized Square Frames",
+            price: 1109.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Make a statement with these bold, oversized square frames."
+            },
+            {
+            id: 8,
+            name: "Rimless Titanium Glasses",
+            price: 1199.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Lightweight and minimalist rimless frames made from premium titanium."
+            },
+            {
+            id: 9,
+            name: "Retro Round Sunglasses",
+            price: 1119.99,
+            category: "Sunglasses",
+            image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Vintage-inspired round sunglasses with UV protection and style."
+            },
+            {
+            id: 10,
+            name: "Gaming Glasses",
+            price: 1129.99,
+            category: "Computer Glasses",
+            image: "https://images.unsplash.com/photo-1591076482161-42ce6da69f67?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Designed for gamers, these glasses reduce eye strain during long gaming sessions."
+            },
+            {
+            id: 11,
+            name: "Wooden Frame Glasses",
+            price: 1159.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1598713049226-dbdef543b20c?q=80&w=2074&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+            description: "Eco-friendly wooden frames that combine sustainability with style."
+            },
+            {
+            id: 12,
+            name: "Clubmaster Sunglasses",
+            price: 1139.99,
+            category: "Sunglasses",
+            image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Classic clubmaster style with modern materials and superior lens quality."
+            },
+            {
+            id: 13,
+            name: "Thin Metal Frame Glasses",
+            price: 1089.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Elegant thin metal frames that are lightweight and comfortable."
+            },
+            {
+            id: 14,
+            name: "Kids Flexible Frames",
+            price: 1069.99,
+            category: "Eyeglasses",
+            image: "https://images.unsplash.com/photo-1574258495973-f010dfbb5371?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Durable and flexible frames designed specifically for active kids."
+            },
+            {
+            id: 15,
+            name: "Designer Gradient Sunglasses",
+            price: 1179.99,
+            category: "Sunglasses",
+            image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60",
+            description: "Luxury designer sunglasses with gradient lenses for a sophisticated look."
+            }
+        ];
+        
+        // Cart and wishlist arrays
+        let cart = [];
+        let wishlist = [];
+        let loggedIn = false;
+        
+        // DOM Elements
+        const loginForm = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const featuredProductsContainer = document.getElementById('featuredProducts');
+        const allProductsContainer = document.getElementById('allProducts');
+        const cartItemsContainer = document.querySelector('.cart-items');
+        const wishlistItemsContainer = document.querySelector('.wishlist-items');
+        const cartCountElement = document.querySelector('.cart-count');
+        const wishlistCountElement = document.querySelector('.wishlist-count');
+        const cartTotalElement = document.querySelector('.cart-total');
+        const cartTotalPriceElement = document.querySelector('.cart-total-price');
+        const checkoutBtn = document.querySelector('.checkout-btn');
+        const emptyCartMessage = document.querySelector('.empty-cart');
+        const emptyWishlistMessage = document.querySelector('.empty-wishlist');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load featured products (first 4 products)
+            loadFeaturedProducts();
+            
+            // Load all products
+            loadAllProducts();
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        // Load featured products
+        function loadFeaturedProducts() {
+            const featuredProducts = products.slice(0, 4);
+            featuredProductsContainer.innerHTML = '';
+            
+            featuredProducts.forEach(product => {
+                featuredProductsContainer.innerHTML += createProductCard(product);
+            });
+        }
+        
+        // Load all products
+        function loadAllProducts() {
+            allProductsContainer.innerHTML = '';
+            
+            products.forEach(product => {
+                allProductsContainer.innerHTML += createProductCard(product);
+            });
+        }
+        
+        // Create product card HTML
+        function createProductCard(product) {
+            return `
+                <div class="col-md-3 col-sm-6">
+                    <div class="card product-card">
+                        <div class="product-img-container">
+                            <img src="${product.image}" class="product-img" alt="${product.name}">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="product-title">${product.name}</h5>
+                            <p class="product-price">₹ ${product.price.toFixed(2)}</p>
+                            <div class="product-actions">
+                                <button class="btn-cart" onclick="addToCart(${product.id})">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </button>
+                                <button class="btn-wishlist" onclick="toggleWishlist(${product.id})">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Setup event listeners
+        function setupEventListeners() {
+            // Login form submission
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                validateAndLogin();
+            });
+            
+            // Search input
+            searchInput.addEventListener('input', function() {
+                handleSearch();
+            });
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (e.target !== searchInput && e.target !== searchResults) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+        
+        // Validate and login
+        function validateAndLogin() {
+            let isValid = true;
+            
+            // Validate email
+            if (!emailInput.value || !emailInput.value.includes('@')) {
+                emailInput.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                emailInput.classList.remove('is-invalid');
+            }
+            
+            // Validate password
+            if (!passwordInput.value || passwordInput.value.length < 6) {
+                passwordInput.classList.add('is-invalid');
+                isValid = false;
+            } else {
+                passwordInput.classList.remove('is-invalid');
+            }
+            
+            // If valid, proceed with login
+            if (isValid) {
+                loggedIn = true;
+                document.querySelector('.user-icon').style.display = 'block';
+                document.querySelector('.user-email').textContent = emailInput.value;
+                showPage('home');
+            }
+        }
+        
+        // Show page
+        function showPage(page) {
+            // If not logged in and trying to access a page other than login, prevent it
+            if (!loggedIn && page !== 'login') {
+                return;
+            }
+            
+            // Hide all pages
+            document.querySelectorAll('.page-container').forEach(container => {
+                container.classList.remove('active-page');
+            });
+            
+            // Show the selected page
+            if (page === 'login') {
+                document.getElementById('loginPage').classList.add('active-page');
+            } else if (page === 'home') {
+                document.getElementById('homePage').classList.add('active-page');
+            } else if (page === 'categories') {
+                document.getElementById('categoriesPage').classList.add('active-page');
+            }
+        }
+        
+        // Logout
+        function logout() {
+            loggedIn = false;
+            document.querySelector('.user-icon').style.display = 'none';
+            showPage('login');
+            
+            // Clear form
+            loginForm.reset();
+        }
+        
+        // Add to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Check if product is already in cart
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    ...product,
+                    quantity: 1
+                });
+            }
+            
+            // Update cart UI
+            updateCartUI();
+        }
+        
+        // Toggle wishlist
+        function toggleWishlist(productId) {
+            const product = products.find(p => p.id === productId);
+            
+            // Check if product is already in wishlist
+            const existingItemIndex = wishlist.findIndex(item => item.id === productId);
+            
+            if (existingItemIndex !== -1) {
+                // Remove from wishlist
+                wishlist.splice(existingItemIndex, 1);
+            } else {
+                // Add to wishlist
+                wishlist.push(product);
+            }
+            
+            // Update wishlist UI
+            updateWishlistUI();
+        }
+        
+        // Update cart UI
+        function updateCartUI() {
+            // Update cart count
+            cartCountElement.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            // Update cart items
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartTotalElement.style.display = 'none';
+                checkoutBtn.disabled = true;
+            } else {
+                emptyCartMessage.style.display = 'none';
+                cartTotalElement.style.display = 'flex';
+                checkoutBtn.disabled = false;
+                
+                // Clear cart items
+                cartItemsContainer.innerHTML = '';
+                
+                // Add cart items
+                let total = 0;
+                cart.forEach(item => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    cartItemsContainer.innerHTML += `
+                        <div class="cart-item">
+                            <img src="${item.image}" class="cart-item-img" alt="${item.name}">
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">₹ ${item.price.toFixed(2)} x ${item.quantity}</div>
+                            </div>
+                            <button class="btn text-danger" onclick="removeFromCart(${item.id})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                // Update total
+                cartTotalPriceElement.textContent = `₹${total.toFixed(2)}`;
+            }
+        }
+        
+        // Update wishlist UI
+        function updateWishlistUI() {
+            // Update wishlist count
+            wishlistCountElement.textContent = wishlist.length;
+            
+            // Update wishlist items
+            if (wishlist.length === 0) {
+                emptyWishlistMessage.style.display = 'block';
+            } else {
+                emptyWishlistMessage.style.display = 'none';
+                
+                // Clear wishlist items
+                wishlistItemsContainer.innerHTML = '';
+                
+                // Add wishlist items
+                wishlist.forEach(item => {
+                    wishlistItemsContainer.innerHTML += `
+                        <div class="wishlist-item">
+                            <img src="${item.image}" class="wishlist-item-img" alt="${item.name}">
+                            <div class="wishlist-item-details">
+                                <div class="wishlist-item-title">${item.name}</div>
+                                <div class="wishlist-item-price">$${item.price.toFixed(2)}</div>
+                            </div>
+                            <button class="btn text-primary" onclick="addToCart(${item.id})">
+                                <i class="fas fa-shopping-cart"></i>
+                            </button>
+                            <button class="btn text-danger" onclick="toggleWishlist(${item.id})">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+            }
+            
+            // Update wishlist buttons on product cards
+            document.querySelectorAll('.btn-wishlist').forEach(btn => {
+                const productId = parseInt(btn.getAttribute('onclick').match(/\d+/)[0]);
+                if (wishlist.some(item => item.id === productId)) {
+                    btn.innerHTML = '<i class="fas fa-heart"></i>';
+                    btn.classList.add('active');
+                } else {
+                    btn.innerHTML = '<i class="far fa-heart"></i>';
+                    btn.classList.remove('active');
+                }
+            });
+        }
+        
+        // Remove from cart
+        function removeFromCart(productId) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index !== -1) {
+                cart.splice(index, 1);
+                updateCartUI();
+            }
+        }
+        
+        // Handle search
+        function handleSearch() {
+            const query = searchInput.value.toLowerCase().trim();
+            
+            if (query.length < 2) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            // Filter products based on search query
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query) || 
+                product.category.toLowerCase().includes(query)
+            );
+            
+            // Display search results
+            if (filteredProducts.length > 0) {
+                searchResults.innerHTML = '';
+                
+                filteredProducts.forEach(product => {
+                    searchResults.innerHTML += `
+                        <div class="search-result-item" onclick="showProductDetails(${product.id})">
+                            <img src="${product.image}" class="search-result-img" alt="${product.name}">
+                            <div class="search-result-details">
+                                <div class="search-result-title">${product.name}</div>
+                                <div class="search-result-price"> ₹ ${product.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                searchResults.style.display = 'block';
+            } else {
+                searchResults.innerHTML = '<div class="p-3 text-center">No products found</div>';
+                searchResults.style.display = 'block';
+            }
+        }
+        
+        // Show product details (placeholder function)
+        function showProductDetails(productId) {
+            const product = products.find(p => p.id === productId);
+            alert(`Product: ${product.name}\nPrice: ₹ ${product.price.toFixed(2)}\nCategory: ${product.category}\n\n${product.description}`);
+            searchResults.style.display = 'none';
+        }
+    </script>
+</body>
+</html>
